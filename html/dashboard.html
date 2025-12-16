@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="main-grid">
+      <header class="main-header">
+        <img class="logo" src="../assets/logos/atlas-logo.svg" alt="" />
+        <nav class="main-nav">
+          <ul>
+            <li>
+              <a href="../index.html"
+                ><i class="fa-solid fa-globe"></i>Explore</a
+              >
+            </li>
+            <li id="selected">
+              <a href="#"><i class="fa-solid fa-book"></i>Dashboard</a>
+            </li>
+            <li>
+              <a href=""><i class="fa-solid fa-code-compare"></i>Comparison</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main class="main-content">
+        <section class="main-heading">
+          <div>
+            <h1>Dashboard</h1>
+            <p>All the information, is here</p>
+          </div>
+        </section>
+        <section class="main-info">
+          <div class="countries-number">
+            <p>250</p>
+            <h2>Countries Shown</h2>
+            <div><i class="fa-solid fa-globe" style="color: #38a7fc"></i></div>
+          </div>
+          <div class="countries-population">
+            <p>8.02 B</p>
+            <h2>Total Population</h2>
+            <div>
+              <i class="fa-solid fa-user-group" style="color: #9a79fd"></i>
+            </div>
+          </div>
+          <div class="countries-area">
+            <p>15M</p>
+            <span>km<sup>2</sup></span>
+            <h2>Total Area</h2>
+            <div>
+              <i class="fa-solid fa-expand" style="color: #00e6a1"></i>
+            </div>
+          </div>
+          <div class="countries-avg-area-density">
+            <p>54.1</p>
+            <span>/km<sup>2</sup></span>
+            <h2>Average Density</h2>
+            <div>
+              <i class="fa-solid fa-chart-line" style="color: #f9ca22"></i>
+            </div>
+          </div>
+        </section>
+        <section class="main-dashboard">
+          <div class="search-filter-sort">
+            <div class="search-filter">
+              <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  name="dashboard-search"
+                  id="dashboard-search"
+                  placeholder="Search..."
+                />
+              </div>
+              <div class="filter">
+                <div>
+                  <select name="region-select" id="region-select"></select>
+                </div>
+              </div>
+            </div>
+            <div class="sort">
+              <div class="sort-options"></div>
+              <button type="button" id="sort-order"></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
