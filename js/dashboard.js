@@ -137,7 +137,7 @@ function displayAndSetCountryOverlay({
 
     const countrySVG = document.querySelector("#country-svg");
     const countrySVGPath = document.querySelector("#country-svg path")
-    countrySVG.replaceChildren();
+    countrySVG.removeChild(countrySVGPath);
     const countryPath = worldSVG.querySelector(`#${cca2}`);
     const clonedPath = countryPath.cloneNode(true);
     clonedPath.removeAttribute("id");
@@ -675,7 +675,6 @@ sortContainer.addEventListener("keydown", (e)=>{
     
   }
 });
-
 
 
 
