@@ -37,7 +37,7 @@ function displayAndSetCountryOverlay({
   capital: [capital] = [],
   cca2, 
   currencies = {}, 
-  flags : {alt:flagsAlt = "", svg:flagsSvg} = {}, 
+  flags : {alt:flagsAlt = "", svg:flagsSvg, png:flagsPng} = {}, 
   latlng: [lat, lng] = [], 
   name: {common:commonName, official:officialName}, 
   population, 
@@ -123,11 +123,11 @@ function displayAndSetCountryOverlay({
       return `${symbol} ${name}`;
     })(currencies);
     
-    const globalRank = countriesInfoObject.countriesInfo.filter(country=>country.cca!=="AQ").findIndex(value => value.cca2 === cca2);
+    const globalRank = countriesInfoObject.countriesInfo.findIndex(value => value.cca2 === cca2);
     globalRankContainer.textContent = "#"+(globalRank+1);
     regionRankContainer.textContent = globalRank+1;
 
-    const globalRankArea = countriesInfoObject.countriesInfo.filter(country=>country.cca2!=="AQ").toSorted((a,b)=>b.area-a.area).findIndex(value => value.cca2 === cca2);
+    const globalRankArea = countriesInfoObject.countriesInfo.toSorted((a,b)=>b.area-a.area).findIndex(value => value.cca2 === cca2);
     regionRankAreaContainer.textContent = globalRankArea+1;
 
     const countrySVG = document.querySelector("#country-svg");
@@ -184,6 +184,7 @@ function renderSearchResults(searchResults){
   else{
     searchResults.forEach(country => {
       const resultDiv = document.createElement("div");
+      resultDiv.setAttribute("tabindex","-1")
 
       const countryNamePara = document.createElement("p");
       countryNamePara.textContent=country.name.common;
@@ -203,6 +204,8 @@ const searchResultsContainer = document.getElementById("search-results");
 const searchResultsListContainer = document.querySelector(".search-results-scrollable");
 const mapCard = document.querySelector(".map-description-holder"); 
 
+let currentFocused = -1;
+
 exploreSearch.addEventListener("focus", ()=>{
   searchResultsContainer.classList.remove("display-none");
   mapCard.classList.add("pointer-events-none");
@@ -215,9 +218,42 @@ exploreSearch.addEventListener("blur", ()=>{
 });
 
 exploreSearch.addEventListener("keydown", (e)=>{
-  if(e.key.toLowerCase()==="enter"){
+  if(e.key.toLowerCase()==="arrowdown"){
     e.preventDefault();
-    const firstSearchResultCCA2 = document.querySelector(".search-results-scrollable div:first-child p:nth-of-type(2)");
+    if(currentFocused<searchResultsListContainer.children.length){
+      if(currentFocused>=0){
+        searchResultsListContainer.children[currentFocused].classList.remove("focused");
+      }
+      currentFocused++;
+      searchResultsListContainer.children[currentFocused].classList.add("focused");
+      searchResultsListContainer.children[currentFocused].scrollIntoView({
+        block: "nearest",
+        behavior: "smooth"
+      });
+    }
+  }
+
+  else if(e.key.toLowerCase()==="arrowup"){
+    e.preventDefault();
+    if(currentFocused>0){
+      if(currentFocused>=0){
+        searchResultsListContainer.children[currentFocused].classList.remove("focused");
+      }
+      currentFocused--;
+      searchResultsListContainer.children[currentFocused].classList.add("focused");
+      searchResultsListContainer.children[currentFocused].scrollIntoView({
+        block: "nearest",
+        behavior: "smooth"
+      });
+
+    }
+  }
+
+  else if(e.key.toLowerCase()==="enter"){
+    e.preventDefault();
+
+    let currentFocusedElement = searchResultsListContainer.children[currentFocused];
+    const firstSearchResultCCA2 = currentFocusedElement.querySelector("p:nth-of-type(2)");
 
     const [selectedCountry] = countriesInfoObject.countriesInfoSorted.filter(country=>country.cca2===firstSearchResultCCA2.textContent);
 
@@ -225,9 +261,8 @@ exploreSearch.addEventListener("keydown", (e)=>{
     setTimeout(()=>{
       e.target.value="";
     },500);
-
   }
-})
+});
 
 searchResultsListContainer.addEventListener("mousedown", (e)=>{
   const item = e.target.closest(".search-results-scrollable div");
@@ -265,6 +300,7 @@ function handleSearch(e){
   console.log(filteredCountries);
 
   renderSearchResults(filteredCountries);
+  currentFocused=-1;
 }
 
 exploreSearch.addEventListener("input", debounce(handleSearch, 200));
@@ -287,6 +323,10 @@ function removeLoader(){
     fetchOverlay.classList.add("display-none");
     mainBoard.removeAttribute("inert");
   }, 1100);
+}
+
+function noLoaderExist(){
+  fetchOverlay.classList.add("display-none");
 }
 
 
@@ -324,13 +364,13 @@ async function fetchData(){
       console.log(sessionStorage.getItem("countriesInfoSorted"));
       countryAPIData=countryInfo
       countryAPIDataSorted=countryInfoSorted;
-      await wait(5000); //just for the show
+      await wait(700); //just for the show
     }
     else{
       console.log("already cached")
       countryAPIData=JSON.parse(sessionStorage.getItem("countriesInfo"));
       countryAPIDataSorted=JSON.parse(sessionStorage.getItem("countriesInfoSorted"));
-      await wait(3000);
+      await wait(400);
     }
     removeLoader();
     return [countryAPIData, countryAPIDataSorted];
@@ -340,10 +380,24 @@ async function fetchData(){
   }  
 }
 
+async function storeWorldSVG(){
+  const res = await fetch("/assets/logos/world.svg");
+  const text = await res.text();
+
+  const parser = new DOMParser();
+  const worldSVG = parser.parseFromString(text, "image/svg+xml").documentElement;
+  
+  const serializer = new XMLSerializer();
+  const svgString = serializer.serializeToString(worldSVG);
+
+  sessionStorage.setItem("worldSVGString", svgString)
+}
+
 async function main() {
   [countriesInfoObject.countriesInfo, countriesInfoObject.countriesInfoSorted]= await fetchData();
   console.log(countriesInfoObject.countriesInfo);
   console.log(countriesInfoObject.countriesInfoSorted);
+  await storeWorldSVG();
 }
 
 main()
