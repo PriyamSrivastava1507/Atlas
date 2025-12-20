@@ -26,15 +26,12 @@
         <nav class="main-nav">
           <ul>
             <li>
-              <a href="../index.html"
+              <a id="explore" href="../index.html"
                 ><i class="fa-solid fa-globe"></i>Explore</a
               >
             </li>
             <li id="selected">
               <a href="#"><i class="fa-solid fa-book"></i>Dashboard</a>
-            </li>
-            <li>
-              <a href=""><i class="fa-solid fa-code-compare"></i>Comparison</a>
             </li>
           </ul>
         </nav>
@@ -48,19 +45,19 @@
         </section>
         <section class="main-info">
           <div class="countries-number">
-            <p>250</p>
+            <p></p>
             <h2>Countries Shown</h2>
             <div><i class="fa-solid fa-globe" style="color: #38a7fc"></i></div>
           </div>
           <div class="countries-population">
-            <p>8.02 B</p>
+            <p></p>
             <h2>Total Population</h2>
             <div>
               <i class="fa-solid fa-user-group" style="color: #9a79fd"></i>
             </div>
           </div>
           <div class="countries-area">
-            <p>15M</p>
+            <p></p>
             <span>km<sup>2</sup></span>
             <h2>Total Area</h2>
             <div>
@@ -68,7 +65,7 @@
             </div>
           </div>
           <div class="countries-avg-area-density">
-            <p>54.1</p>
+            <p></p>
             <span>/km<sup>2</sup></span>
             <h2>Average Density</h2>
             <div>
@@ -87,20 +84,219 @@
                   id="dashboard-search"
                   placeholder="Search..."
                 />
+                <div id="search-results" class="display-none">
+                  <div class="search-results-scrollable"></div>
+                </div>
               </div>
-              <div class="filter">
-                <div>
-                  <select name="region-select" id="region-select"></select>
+              <div class="filter" role="combobox" tabindex="0">
+                <div id="region-select">
+                  <p>All Regions</p>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div id="region-options" class="display-none">
+                  <div class="region-options-container">
+                    <div>
+                      <p>All Regions</p>
+                    </div>
+                    <div>
+                      <p>Africa</p>
+                    </div>
+                    <div>
+                      <p>Americas</p>
+                    </div>
+                    <div>
+                      <p>Antarctic</p>
+                    </div>
+                    <div>
+                      <p>Asia</p>
+                    </div>
+                    <div>
+                      <p>Europe</p>
+                    </div>
+                    <div>
+                      <p>Oceania</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
             <div class="sort">
-              <div class="sort-options"></div>
-              <button type="button" id="sort-order"></button>
+              <div class="sort-options" tabindex="0">
+                <div id="sort-select">
+                  <p>Select</p>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div id="sort-feilds" class="display-none">
+                  <div class="sort-feilds-container">
+                    <div>
+                      <p>Population</p>
+                    </div>
+                    <div>
+                      <p>Area</p>
+                    </div>
+                    <div>
+                      <p>Density</p>
+                    </div>
+                    <div>
+                      <p>None</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" id="sort-order">
+                <i class="fa-solid fa-arrow-down"></i>
+              </button>
             </div>
           </div>
+          <table class="dashboard-table">
+            <caption>
+              A table showing name, population, area and population density of
+              all the countries
+            </caption>
+            <colgroup>
+              <col style="width: 10%" />
+              <col style="width: 10%" />
+              <col style="width: 17%" />
+              <col style="width: 10%" />
+              <col style="width: 14%" />
+              <col style="width: 14%" />
+              <col style="width: 25%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Rank</th>
+                <th scope="col">Name</th>
+                <th scope="col">Code</th>
+                <th scope="col">Population</th>
+                <th scope="col">Area (km<sup>2</sup>)</th>
+                <th scope="col">Population Density (per km<sup>2</sup>)</th>
+              </tr>
+            </thead>
+            <tbody class="dashboard-table-body" tabindex="0"></tbody>
+          </table>
         </section>
       </main>
     </div>
+
+    <button
+      type="button"
+      class="jump-to-start"
+      title="jumps to start of the page"
+    >
+      <i class="fa-solid fa-house"></i>
+    </button>
+    <button type="button" class="jump-to-search" title="jumps to search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+    <button
+      type="button"
+      class="jump-to-bottom"
+      title="jumps to bottom of the page"
+    >
+      <i class="fa-solid fa-circle-down"></i>
+    </button>
+    <div id="country-info-overlay" class="visibility-hidden" aria-hidden="true">
+      <div class="country-info-container">
+        <div class="top-container">
+          <div class="flag-name-container">
+            <div class="flag-card">
+              <div class="flag-info" aria-hidden="true">
+                <h2>Country Name</h2>
+                <p>Offical Name</p>
+                <img id="flag-img" src="" alt="" />
+                <svg id="country-svg">
+                  <path></path>
+                </svg>
+              </div>
+              <div class="image-container"><img src="" alt="" /></div>
+            </div>
+          </div>
+          <div class="common-info global-rank">
+            <p>#5</p>
+            <h3>Global Rank</h3>
+            <div><i class="fa-solid fa-globe" style="color: #38a7fc"></i></div>
+          </div>
+          <div class="common-info population-density">
+            <p>145.1</p>
+            <span>/km<sup>2</sup></span>
+            <h3>Population Density</h3>
+            <div>
+              <i class="fa-solid fa-chart-line" style="color: #f9ca22"></i>
+            </div>
+          </div>
+          <div class="common-info population">
+            <p>1.48M</p>
+            <h3>Population</h3>
+            <div>
+              <i class="fa-solid fa-user-group" style="color: #9a79fd"></i>
+            </div>
+          </div>
+          <div class="common-info area">
+            <p>90,000</p>
+            <span> km<sup>2</sup></span>
+            <h3>Area</h3>
+            <div><i class="fa-solid fa-expand" style="color: #00e6a1"></i></div>
+          </div>
+        </div>
+        <div class="bottom-container">
+          <div class="specific-info geographic-info">
+            <h3>
+              <i class="fa-solid fa-location-dot"></i>Geographic Information
+            </h3>
+            <div class="table-row">
+              <p>Region</p>
+              <p class="region">Niggaland</p>
+            </div>
+            <div class="table-row">
+              <p>Capital</p>
+              <p class="capital"></p>
+            </div>
+            <div class="table-row">
+              <p>Global Rank (Pop)</p>
+              <p class="region-rank"></p>
+            </div>
+            <div class="table-row">
+              <p>Global Rank (Area)</p>
+              <p class="region-rank-area"></p>
+            </div>
+          </div>
+          <div class="specific-info density-analysis">
+            <h3><i class="fa-solid fa-chart-line"></i>Density Analysis</h3>
+            <div class="table-row">
+              <p>Country Density</p>
+              <p class="country-density"></p>
+            </div>
+            <div class="table-row">
+              <p>Region Average</p>
+              <p class="region-average"></p>
+            </div>
+            <div class="table-row">
+              <p>vs Region</p>
+              <p class="vs-region"></p>
+            </div>
+          </div>
+          <div class="language">
+            <h3><i class="fa-solid fa-location-crosshairs"></i>Coordinates</h3>
+            <div class="table-row-2">
+              <p>Latitude</p>
+              <p class="latitude"></p>
+            </div>
+            <div class="table-row-2">
+              <p>Longitude</p>
+              <p class="longitude"></p>
+            </div>
+          </div>
+          <div class="currency">
+            <h3><i class="fa-solid fa-money-bill"></i>Currency</h3>
+            <p>Rupees</p>
+          </div>
+        </div>
+      </div>
+      <button class="country-overlay-back-btn" type="button">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+    <script src="../js/dashboard.js"></script>
   </body>
 </html>
