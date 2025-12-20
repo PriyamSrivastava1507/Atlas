@@ -136,19 +136,25 @@ function displayAndSetCountryOverlay({
     regionRankAreaContainer.textContent = globalRankArea+1;
 
     const countrySVG = document.querySelector("#country-svg");
-    const countrySVGPath = document.querySelector("#country-svg path")
-    countrySVG.removeChild(countrySVGPath);
-    const countryPath = worldSVG.querySelector(`#${cca2}`);
-    const clonedPath = countryPath.cloneNode(true);
-    clonedPath.removeAttribute("id");
-    clonedPath.removeAttribute("class");
-    clonedPath.setAttribute("fill","#0093dcd4");
-    countrySVG.appendChild(clonedPath);
-    const bbox = clonedPath.getBBox();
-    countrySVG.setAttribute(
-      "viewBox",
-      `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`
-    );
+countrySVG.replaceChildren();
+
+const countryPath = worldSVG.querySelector(`#${cca2.toUpperCase()}`);
+if (!countryPath) return; // guard
+
+const clonedPath = countryPath.cloneNode(true);
+clonedPath.removeAttribute("id");
+clonedPath.removeAttribute("class");
+clonedPath.setAttribute("fill", "#0093dcd4");
+
+countrySVG.appendChild(clonedPath);
+
+requestAnimationFrame(() => {
+  const bbox = clonedPath.getBBox();
+  countrySVG.setAttribute(
+    "viewBox",
+    `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`
+  );
+});
 
     countryInfoOverlay.classList.remove("visibility-hidden");
     setTimeout(()=>{
@@ -675,6 +681,7 @@ sortContainer.addEventListener("keydown", (e)=>{
     
   }
 });
+
 
 
 
