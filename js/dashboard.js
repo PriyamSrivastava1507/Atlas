@@ -354,9 +354,6 @@ dashboardTableBody.addEventListener("mousedown", (e)=>{
   const cca2Para = item.querySelector("td:nth-of-type(4)");
   const selectedCountry = countriesInfoSorted.find(country => country.cca2 === cca2Para.textContent);
   displayAndSetCountryOverlay(selectedCountry);
-  setTimeout(()=>{
-      dashBoardSearch.value="";
-    },500);
 });
 
 //Checks if the search container has passed viewport height or not
@@ -681,6 +678,7 @@ sortContainer.addEventListener("keydown", (e)=>{
     
   }
 });
+
 
 
 
