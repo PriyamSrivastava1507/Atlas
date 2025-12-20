@@ -136,25 +136,25 @@ function displayAndSetCountryOverlay({
     regionRankAreaContainer.textContent = globalRankArea+1;
 
     const countrySVG = document.querySelector("#country-svg");
-countrySVG.replaceChildren();
+    countrySVG.replaceChildren();
 
-const countryPath = worldSVG.querySelector(`#${cca2.toUpperCase()}`);
-if (!countryPath) return; // guard
+    const countryPath = worldSVG.querySelector(`#${cca2.toUpperCase()}`);
+    if (!countryPath) return; // guard
 
-const clonedPath = countryPath.cloneNode(true);
-clonedPath.removeAttribute("id");
-clonedPath.removeAttribute("class");
-clonedPath.setAttribute("fill", "#0093dcd4");
+    const clonedPath = countryPath.cloneNode(true);
+    clonedPath.removeAttribute("id");
+    clonedPath.removeAttribute("class");
+    clonedPath.setAttribute("fill", "#0093dcd4");
 
-countrySVG.appendChild(clonedPath);
+    countrySVG.appendChild(clonedPath);
 
-requestAnimationFrame(() => {
-  const bbox = clonedPath.getBBox();
-  countrySVG.setAttribute(
-    "viewBox",
-    `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`
-  );
-});
+    requestAnimationFrame(() => {
+      const bbox = clonedPath.getBBox();
+      countrySVG.setAttribute(
+        "viewBox",
+        `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`
+      );
+    });
 
     countryInfoOverlay.classList.remove("visibility-hidden");
     setTimeout(()=>{
@@ -355,7 +355,7 @@ dashboardTableBody.addEventListener("mousedown", (e)=>{
   const selectedCountry = countriesInfoSorted.find(country => country.cca2 === cca2Para.textContent);
   displayAndSetCountryOverlay(selectedCountry);
   setTimeout(()=>{
-      exploreSearch.value="";
+      dashBoardSearch.value="";
     },500);
 });
 
@@ -681,6 +681,7 @@ sortContainer.addEventListener("keydown", (e)=>{
     
   }
 });
+
 
 
 
